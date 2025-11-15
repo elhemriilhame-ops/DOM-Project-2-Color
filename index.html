@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main container -->
+    <div class="container">
+        
+        <!-- Title -->
+        <h1>Color Changer</h1>
+        
+        <!-- Color box -->
+        <div id="color-box">
+            <!-- The initial color is handled by CSS -->
+        </div>
+        
+        <!-- Button -->
+        <button id="change-color-btn">
+            Change Color
+        </button>
+
+    </div>
+
+    <script>
+        // Function to generate a random hexadecimal color code
+        function getRandomColor() {
+            // Hexadecimal characters
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            // Add 6 random characters to form the hex code
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        // Waits until the DOM content is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Selects the elements color-box and change-color-btn by ID
+            const colorBox = document.getElementById('color-box');
+            const changeColorBtn = document.getElementById('change-color-btn');
+
+            // Checks that both elements exist before adding the event listener
+            if (colorBox && changeColorBtn) {
+                // Adds an event listener for the 'click' event
+                changeColorBtn.addEventListener('click', () => {
+                    // 1. Generate a new random color
+                    const newColor = getRandomColor();
+                    
+                    // 2. Apply the new color to the box through JS style
+                    colorBox.style.backgroundColor = newColor;
+                });
+            } else {
+                console.error("Error: Unable to find a required element (color-box or change-color-btn).");
+            }
+        });
+    </script>
+
+</body>
+</html>
